@@ -1,0 +1,26 @@
+name: jusnity-prompt-asset-containment-lab
+
+services:
+  api:
+    build: ./app
+    environment:
+      # 教材用のデモ資格情報（架空の固定値）。シェルの環境変数で差し替えられる
+      LAB_TOKEN_EDITOR_A: ${LAB_TOKEN_EDITOR_A:-tok_editor_a_demo}
+      LAB_TOKEN_EDITOR_B: ${LAB_TOKEN_EDITOR_B:-tok_editor_b_demo}
+      # 運用者（ホスト側）が許可する共有資産の置き場所（カンマ区切り）
+      LAB_SHARED_ASSET_ROOTS: /app/data/shared
+    volumes:
+      # 架空データ（down -v で初期状態に戻る）
+      - data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48800}:8000"
+
+volumes:
+  data: {}
